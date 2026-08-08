@@ -18,11 +18,25 @@
     border: 1px solid var(--secondary-color);
     transition: 0.3s ease;
     font-size: 0;
-    min-height: 300px;
 }
 
 .po_item img {
-    max-width: 100%;
+    display: block;
+    width: 100%;
+    /* No fixed height/object-fit: each thumbnail renders at its own natural aspect
+       ratio, so the card's height always matches its image exactly (masonry-style),
+       with no cropping and no leftover empty space below it. */
+    height: auto;
+}
+
+.po_item video {
+    display: block;
+    width: 100%;
+    /* Unlike images, videos are cropped to a fixed square: video source footage varies
+       wildly in aspect ratio (e.g. a portrait 1080x1920 phone recording), and letting
+       autoplaying video render at full natural height would make some cards enormous. */
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
 }
 
 .po_item .content {
@@ -77,4 +91,67 @@
 
 .po_item .content a:hover {
     text-decoration: none;
+}
+
+.po_item_noimg {
+    width: 100%;
+    /* No image to size around here, so keep a fixed height for this placeholder
+       card so the icon + text look intentional rather than cramped. */
+    height: 288px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: var(--secondary-color);
+}
+
+.po_item_noimg svg {
+    width: 48px;
+    height: 48px;
+    fill: var(--bg-color);
+}
+
+.po_item_noimg span {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--bg-color);
+}
+
+.po_no_results {
+    font-size: 1rem;
+    opacity: 0.8;
+}
+
+.po_tag_filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.po_tag_chip {
+    font-family: inherit;
+    background: transparent;
+    color: var(--text-color);
+    border: 1px solid var(--text-color);
+    border-radius: 30px;
+    padding: 5px 16px;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.po_tag_chip:hover {
+    background: var(--text-color);
+    color: var(--bg-color);
+}
+
+.po_tag_chip.active,
+.po_tag_chip.active:hover {
+    background: var(--text-color);
+    color: var(--bg-color);
+    border-color: var(--text-color);
 }

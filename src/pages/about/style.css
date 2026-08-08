@@ -2,9 +2,35 @@
     margin-bottom: calc(3rem + 5.128vw)
 }
 
+#button_r:hover {
+    color: var(--primary-color);
+}
+
 .table td,
 .table th {
     color: var(--text-color);
+}
+
+/* Job rows that have a projects sub-row: drop the border between the two so the
+   company chip reads as part of the same entry instead of its own table row. */
+.timeline-row_has-projects>th,
+.timeline-row_has-projects>td {
+    border-bottom: 0;
+    padding-bottom: 0.15rem;
+}
+
+.timeline-row_projects>td {
+    padding-top: 0;
+}
+
+/* Reuses the .po_tag_chip look (src/pages/portfolio/style.css) for visual consistency
+   with the Portfolio page's filter chips; these overrides just give it the right
+   spacing/underline behavior as a link inside the timeline table. */
+.timeline-company-chip,
+.timeline-company-chip:hover {
+    display: inline-block;
+    margin: 0.15rem 0 0.4rem 0;
+    text-decoration: none;
 }
 
 .t_border {

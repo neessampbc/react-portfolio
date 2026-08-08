@@ -30,6 +30,12 @@
     transition: all 400ms ease-out;
 }
 
+/* Widen the shared page container on large screens so content isn't stuck in a narrow
+   column with large unused side margins. Stepped in gradually (rather than one big jump)
+   so the container never grows so wide, relative to the viewport, that it crowds the
+   fixed-position social-icons sidebar (.stick_follow_icon, ~30-50px from the left edge)
+   at the low end of each tier. Bounded at 1500px so paragraph line lengths stay readable
+   on ultrawide monitors instead of going fully edge-to-edge. */
 @media (min-width: 1400px) {
     .container,
     .container-lg,
@@ -37,6 +43,28 @@
     .container-sm,
     .container-xl,
     .container-xxl {
-        max-width: 1140px;
+        max-width: 1200px;
+    }
+}
+
+@media (min-width: 1600px) {
+    .container,
+    .container-lg,
+    .container-md,
+    .container-sm,
+    .container-xl,
+    .container-xxl {
+        max-width: 1320px;
+    }
+}
+
+@media (min-width: 1920px) {
+    .container,
+    .container-lg,
+    .container-md,
+    .container-sm,
+    .container-xl,
+    .container-xxl {
+        max-width: 1500px;
     }
 }
