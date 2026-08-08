@@ -1,0 +1,174 @@
+.pd_back_link {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.pd_back_link:hover {
+    opacity: 1;
+    text-decoration: underline;
+}
+
+.pd_meta p {
+    margin-bottom: 0.5rem;
+    color: var(--text-color);
+}
+
+.pd_gallery_item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pd_gallery_item img,
+.pd_gallery_item video {
+    border: 1px solid var(--secondary-color);
+}
+
+/* Videos always span the full content width, regardless of native resolution or which
+   column/wrapper they land in (img-fluid alone only caps width, it doesn't force it). */
+.pd_gallery_item video,
+.pd_inline_media video {
+    width: 100%;
+}
+
+.pd_embed_wrapper {
+    position: relative;
+    width: 100%;
+    height: 0;
+    padding-bottom: 56.25%;
+    overflow: hidden;
+    border: 1px solid var(--secondary-color);
+}
+
+.pd_embed_wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.pd_resource_links {
+    gap: 12px;
+}
+
+.pd_resource_links .ac_btn {
+    margin-right: 0;
+}
+
+.pd_inline_code {
+    background: var(--overlay-color);
+    border: 1px solid var(--secondary-color);
+    border-radius: 3px;
+    padding: 1px 5px;
+    font-size: 0.9em;
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+}
+
+.pd_code_block {
+    background: var(--overlay-color);
+    border: 1px solid var(--secondary-color);
+    color: var(--text-color);
+    padding: 16px 20px;
+    overflow-x: auto;
+    white-space: pre;
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+.pd_code_block code {
+    background: none;
+    border: none;
+    padding: 0;
+    color: inherit;
+    font-size: inherit;
+    font-family: inherit;
+}
+
+.pd_lightbox_trigger {
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.pd_lightbox_trigger:hover,
+.pd_lightbox_trigger:focus-visible {
+    opacity: 0.85;
+    transform: scale(1.01);
+}
+
+/* Sits above the fixed "Follow Me" social sidebar and the site header/nav border frame
+   (.br-top/.br-bottom/.br-left/.br-right in src/header use z-index: 999999), so the
+   lightbox always renders on top of the rest of the fixed-position chrome. */
+.pd_lightbox_overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    box-sizing: border-box;
+    z-index: 1000000;
+}
+
+.pd_lightbox_content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 90vw;
+    max-height: 90vh;
+    margin: 0;
+}
+
+.pd_lightbox_image {
+    display: block;
+    max-width: 90vw;
+    max-height: 90vh;
+    object-fit: contain;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+    cursor: default;
+}
+
+.pd_lightbox_caption {
+    color: #fff;
+    margin-top: 12px;
+    font-size: 0.9rem;
+    text-align: center;
+    max-width: 90vw;
+}
+
+.pd_lightbox_close {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    color: #fff;
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 1;
+    transition: background 0.2s ease;
+}
+
+.pd_lightbox_close:hover,
+.pd_lightbox_close:focus-visible {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.pd_lightbox_close svg {
+    width: 1.2em;
+    height: 1.2em;
+    fill: currentColor;
+}

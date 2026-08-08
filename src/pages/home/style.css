@@ -82,8 +82,12 @@ section {
 
 .intro_sec .text h1 {
     font-size: 30px;
-    margin-bottom: 50px;
+    margin-bottom: 16px;
     font-weight: 700;
+}
+
+.intro_sec .intro p {
+    margin-top: 0;
 }
 
 .intro_sec .text h3 {
