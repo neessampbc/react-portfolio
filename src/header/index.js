@@ -54,6 +54,8 @@ const Headermain = () => {
             <div className="d-flex">
             <a href={socialprofils.github}>Github</a>
             <a href={socialprofils.linkedin}>LinkedIn</a>
+            <Link onClick={handleToggle} to="/terms">Terms</Link>
+            <Link onClick={handleToggle} to="/privacy">Privacy</Link>
             </div>
             <p className="copyright m-0">copyright __ {logotext}</p>
           </div>
