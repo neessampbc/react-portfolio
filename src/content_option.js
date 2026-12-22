@@ -48,9 +48,9 @@ import points2dCardImg from "./assets/images/projects/Points2D_GitHub_Card.png";
 import marketingAttributionPhotoImg from "./assets/images/projects/MarketingAttribution_Analytics_Photo.jpg";
 import rampCtfPhotoImg from "./assets/images/projects/RampCTF_Code_Photo.jpg";
 import leadRoutingPhotoImg from "./assets/images/projects/LeadRouting_WorkflowStrategy_Photo.jpg";
-// Live screenshots captured Aug 7, 2026 from ordergrowthpartners.com (real production run against
-// Katz's Delicatessen, a real NYC business, not a mocked/fake result) and from the n8n suppression
-// workflow at n8n.perlearning.com (workflow canvas, logged in as Neessam).
+// Screenshots captured Aug 7, 2026 from a then-deployed Order Growth Partners demo (real Google API
+// run against Katz's Delicatessen, a real NYC business, not a mocked/fake result) and from the n8n
+// suppression workflow at n8n.perlearning.com (workflow canvas, logged in as Neessam).
 import ogpHeroImg from "./assets/images/projects/OGP_Hero_LiveDemo.jpg";
 import ogpScanningImg from "./assets/images/projects/OGP_Scanning_InProgress.jpg";
 import ogpResultsImg from "./assets/images/projects/OGP_Audit_Results.jpg";
@@ -460,7 +460,7 @@ const dataportfolio = [
     {
         slug: "n8n-suppression-automation",
         title: "n8n Automation for Cleaning Marketing Suppression Lists",
-        description: "Marketing-operations automation for Perpetual Learning. Built a self-hosted n8n workflow that cross-references validated email lists against five separate bounce/suppression sources and removes matches automatically.",
+        description: "Marketing-operations automation for Perpetual Learning. Built a self-hosted n8n workflow that cross-references validated email lists against six separate bounce/suppression sources and removes matches automatically.",
         images: [n8nWorkflowOverviewImg],
         links: [],
         tags: ["Perpetual Learning", "Backend", "Automation", "Case Study"],
@@ -472,14 +472,14 @@ const dataportfolio = [
             {
                 heading: "The Problem",
                 body: [
-                    "Before the marketing team can send to a validated contact list, anyone who already appears on one of several other reference lists, a bounced-email log, the BookBreak sheet, the \"BBNewOnboards_Tally\" sheet, a remove-doubles list, and a previous-email-contacts list, needs to be found and deleted first. Cross-referencing a validated list against five separate sheets by hand doesn't scale, and an earlier version of this process was unreliable enough that marketing had to manually re-run it and double-check the results. I scoped this as roughly a 20-hour build and delivered it as a self-hosted n8n workflow rather than reaching for Zapier, since the branching complexity here (five independent compare-and-delete passes, each needing its own error handling) was past what Zapier's Paths model comfortably handles.",
+                    "Before the marketing team can send to a validated contact list, anyone who already appears on one of six reference lists (including a bounced-email log, the BookBreak sheet, the \"BBNewOnboards_Tally\" sheet, a remove-doubles list, and a previous-email-contacts list) needs to be found and deleted first. Cross-referencing a validated list against six separate sheets by hand doesn't scale, and an earlier version of this process was unreliable enough that marketing had to manually re-run it and double-check the results. I scoped this as roughly a 20-hour build and delivered it as a self-hosted n8n workflow rather than reaching for Zapier, since the branching complexity here (six independent compare-and-delete passes, each needing its own error handling) was past what Zapier's Paths model comfortably handles.",
                 ],
             },
             {
                 heading: "What I Built",
                 body: [
-                    "The workflow triggers off a Google Drive event (a new file landing in a watched `_INPUT` folder), downloads it, and reads the validated \"Customers\" sheet alongside the five reference lists. Each reference list gets its own compare-then-delete pass: a Compare node finds rows in the validated sheet that also appear on that reference list, a Loop node walks the matches one at a time, and a Delete node removes each one from the validated sheet, with explicit Wait steps between deletes to stay under Google Sheets' API rate limits.",
-                    { media: "images", items: [{ src: n8nWorkflowDetailImg, alt: "n8n canvas detail showing the repeated Compare Validated vs. X / Delete X from Validated node pattern across five reference lists" }] },
+                    "The workflow triggers off a Google Drive event (a new file landing in a watched `_INPUT` folder), downloads it, and reads the validated \"Customers\" sheet alongside the six reference lists. Each reference list gets its own compare-then-delete pass: a Compare node finds rows in the validated sheet that also appear on that reference list, a Loop node walks the matches one at a time, and a Delete node removes each one from the validated sheet, with explicit Wait steps between deletes to stay under Google Sheets' API rate limits.",
+                    { media: "images", items: [{ src: n8nWorkflowDetailImg, alt: "n8n canvas detail showing the repeated Compare Validated vs. X / Delete X from Validated node pattern across six reference lists" }] },
                     "The non-obvious detail that actually made this reliable: deleting rows from a sheet while looping over matches found in that same sheet is order-dependent, deleting row 12 first shifts every row after it up by one, so a match your loop identified as row 15 is no longer at row 15 by the time you get to it. Each pass reverses its input first (a `Reverse Input` node) so deletions happen bottom-up, from the last row to the first, which means every earlier deletion never shifts the position of a row still waiting to be processed. Getting this wrong was the actual bug in the first version, some rows were silently skipped because the loop kept operating on stale row positions, which is exactly the kind of failure that looks like it worked (the automation completed, no error thrown) while quietly leaving bad data behind.",
                 ],
             },
@@ -501,7 +501,7 @@ const dataportfolio = [
         links: [],
         tags: ["Perpetual Learning", "Frontend", "Case Study"],
         meta: [
-            { label: "Role", value: "Contributor, WCAG 2.1 Level AA Compliance Initiative, Perpetual Learning (Q2 2025)" },
+            { label: "Role", value: "Led, WCAG 2.1 Level AA Compliance Initiative, Perpetual Learning (Q2 2025)" },
             { label: "Context", value: "Frontend accessibility work on Book Club's Discourse-based member forum, one of the platforms covered by the company's WCAG 2.1 initiative (alongside the ALC, LSC, and BookBreak microsites)." },
         ],
         sections: [
@@ -573,13 +573,13 @@ const dataportfolio = [
         // read-through: one screen per audience (student/parent, teacher, admin).
         slug: "breaklog-reading-tracker",
         title: "BreakLog, Designing a Reading Tracker for K-12 Classrooms",
-        description: "Lead Product Designer / UX Designer on BreakLog (the BookBreak Reading Tracker), a shipped reading-tracker product for students, teachers, parents, and school admins, live at log.bookbreaks.org.",
+        description: "Lead Product Designer / UX Designer on BreakLog (the BookBreak Reading Tracker), a shipped reading-tracker product for students, teachers, parents, and school admins, live at log.bookbreak.org.",
         images: [breaklogStudentHomeImg, breaklogTeacherClassesImg, breaklogTeacherRosterImg, breaklogAdminOverviewImg],
         links: [{ label: "View Figma file", url: "https://www.figma.com/design/gGyfAUXklWdlnWMrXPU8iB/BreakLog" }],
         tags: ["Perpetual Learning", "Design", "Case Study"],
         meta: [
             { label: "Role", value: "Lead Product Designer / UX Designer (design lead on this engineering team, owning UX strategy, accessibility, and design system work alongside engineering responsibilities)" },
-            { label: "Status", value: "Shipped, live at log.bookbreaks.org" },
+            { label: "Status", value: "Shipped, live at https://log.bookbreak.org/" },
             { label: "Tools", value: "Figma, Figma REST API, Stitch, Claude, WCAG 2.1 AA accessibility auditing" },
         ],
         sections: [
@@ -601,7 +601,7 @@ const dataportfolio = [
                 heading: "Privacy, Compliance, and Accessibility as Design Constraints",
                 body: [
                     "Because the app touches students under 13, COPPA and FERPA shaped the data model directly: a school-consent model where parent emails are submitted by school administrators rather than collected from students or parents inside the app, removing an entire category of direct-from-minor data collection.",
-                    "On accessibility, one clear example surfaced late: the original streak badge used yellow text on a yellow background, failing contrast outright. The fix (orange #D97706 on lighter yellow #FCD34D) passes AA while still reading as warm and celebratory. That fix seeded a broader contrast audit across the product, and to keep new visual assets accessible by default, a standalone Badge and Asset Specification Guide was built: exact image dimensions, the full color palette, nine pre-approved WCAG 2.1 AA contrast pairings, free testing tools for non-designers, and a pre-delivery checklist.",
+                    "On accessibility, one clear example surfaced late: the original streak badge used yellow text on a yellow background, failing contrast outright. Fixing that pairing seeded a broader contrast audit across the product, and to keep new visual assets accessible by default, a standalone Badge and Asset Specification Guide was built: exact image dimensions, the full color palette, pre-approved WCAG 2.1 AA contrast pairings, free testing tools for non-designers, and a pre-delivery checklist.",
                 ],
             },
             {
@@ -953,11 +953,10 @@ def get_attribution(confidence: float) -> str:
         images: [simplgateUploadFormImg],
         links: [
             { label: "View live site", url: "https://simplgate.com" },
-            { label: "View on GitHub", url: "https://github.com/neessampbc/simplgate" },
         ],
-        tags: ["Full-Stack", "DevOps", "Independent", "Open Source"],
+        tags: ["Full-Stack", "DevOps", "Independent"],
         meta: [
-            { label: "Type", value: "Independent project, founded and built solo, open source" },
+            { label: "Type", value: "Independent project, founded and built solo; repository is private" },
             { label: "Stack", value: "Full-stack (SQL schema, API, frontend, deployment)" },
             { label: "Live", value: "simplgate.com" },
         ],
@@ -992,33 +991,32 @@ def get_attribution(confidence: float) -> str:
     },
     {
         slug: "order-growth-partners",
-        title: "Order Growth Partners, a Live Lead-Gen Audit Tool for Local Restaurants",
+        title: "Order Growth Partners, a Real-Time Lead-Gen Audit Tool for Local Restaurants",
         description: "Order Growth Partners: a solo-built B2B lead-generation tool that scores a restaurant's online presence in real time (Google Business Profile, site speed/SEO, review standing) and converts the result into a sales conversation.",
         images: [ogpHeroImg],
         links: [
-            { label: "View live site", url: "https://ordergrowthpartners.com" },
             { label: "View on GitHub", url: "https://github.com/neessampbc/ogp" },
         ],
         tags: ["Full-Stack", "Backend", "Marketing", "Independent", "Case Study"],
         meta: [
             { label: "Type", value: "Independent project, founded and built solo" },
-            { label: "Stack", value: "Node.js (no framework), Google Places API, PageSpeed Insights API, Google Sheets API, pdfkit, deployed on Railway" },
-            { label: "Live", value: "ordergrowthpartners.com" },
+            { label: "Stack", value: "Node.js (no framework), Google Places API, PageSpeed Insights API, Google Sheets API, deployed on Railway" },
+            { label: "Status", value: "Public repository on GitHub; demo deployment is not currently live" },
         ],
         sections: [
             {
                 heading: "The Problem",
                 body: [
                     "A local restaurant or deli owner usually has no idea why online orders are down, missing listings, a slow or nonexistent website, or too few reviews compared to the place down the block all look identical from the inside: fewer orders, no clear cause. Order Growth Partners needed an instant, credible way to show an owner exactly what's costing them, backed by real data rather than a generic sales pitch, and turn that into a conversation rather than a cold pitch.",
-                    { media: "images", items: [{ src: ogpScanningImg, alt: "Order Growth Partners live scan in progress against a real business, pulling Google Business Profile data, comparing nearby competitors, and testing site speed" }] },
+                    { media: "images", items: [{ src: ogpScanningImg, alt: "Order Growth Partners scan in progress against a real business, pulling Google Business Profile data, comparing nearby competitors, and testing site speed" }] },
                 ],
             },
             {
                 heading: "What I Built",
                 body: [
-                    "A Node server with no framework on top of it, running on Railway, that fans out to three Google APIs per scan: Places Autocomplete (New) for the search box, Place Details with an explicit field mask for the business's own data, and PageSpeed Insights for the linked website's SEO and mobile performance. The results feed a scoring engine I wrote that grades the business 0-100 across three weighted categories, Search Results (40 pts: SEO + performance), Guest Experience (40 pts: rating, review volume vs. nearby competitors, photo count), and Local Listings (20 pts: profile completeness plus a manually-flagged delivery-app check, since no public API exposes that signal). The screenshot below is a real run against Katz's Delicatessen, an actual NYC business, not a mocked result.",
+                    "A Node server with no framework on top of it, designed to run on Railway, that fans out to three Google APIs per scan: Places Autocomplete (New) for the search box, Place Details with an explicit field mask for the business's own data, and PageSpeed Insights for the linked website's SEO and mobile performance. The results feed a scoring engine I wrote that grades the business 0-100 across three weighted categories, Search Results (40 pts: SEO + performance), Guest Experience (40 pts: rating, review volume vs. nearby competitors, photo count), and Local Listings (20 pts: profile completeness plus a manually-flagged delivery-app check, since no public API exposes that signal). The screenshot below is a real run against Katz's Delicatessen, an actual NYC business, not a mocked result.",
                     { media: "images", items: [{ src: ogpResultsImg, alt: "Completed audit result for a real business showing a 19/100 score, estimated monthly lost orders, and a category breakdown" }] },
-                    "Getting a lead from a completed scan to something the sales team can act on meant two more pieces. First, a branded PDF report rendered server-side with pdfkit (no headless browser, deliberately, to stay light on a small Railway instance) and streamed directly from a stateless, idempotent endpoint, which means it can be used directly as a Twilio MediaUrl: Twilio fetches the PDF itself when texting it out, no separate upload step. Second, captured leads get appended to a Google Sheet through a hand-signed service-account JWT rather than the `googleapis` SDK:",
+                    "Getting a lead from a completed scan to something the sales team can act on meant capturing that lead into a Google Sheet through a hand-signed service-account JWT rather than the `googleapis` SDK:",
                     {
                         media: "code",
                         code: `function signServiceAccountJwt(creds) {
@@ -1042,7 +1040,7 @@ def get_attribution(confidence: float) -> str:
             {
                 heading: "Why It Matters",
                 body: [
-                    "This is a real product decision stack, not just a script: hand-rolling the JWT signing instead of pulling in `googleapis` keeps the deploy small and the auth flow fully understood rather than delegated to a library; generating the PDF without a headless browser is a deliberate resource tradeoff for a small hosting instance; and the rate limiter exists because a public endpoint that calls paid APIs is a cost surface, not just a feature. Owning the whole chain solo, from the live Google API integration through the scoring rubric through the PDF/WhatsApp handoff to a sales team, is the same kind of end-to-end ownership as Simplgate, but built around a real go-to-market mechanism (a free audit that converts into a sales lead) instead of a standalone SaaS product.",
+                    "This is a real product decision stack, not just a script: hand-rolling the JWT signing instead of pulling in `googleapis` keeps the deploy small and the auth flow fully understood rather than delegated to a library, and the rate limiter exists because a public endpoint that calls paid APIs is a cost surface, not just a feature. Owning the whole chain solo, from the Google API integration through the scoring rubric through lead capture into a sales pipeline, is the same kind of end-to-end ownership as Simplgate, but built around a real go-to-market mechanism (a free audit that converts into a sales lead) instead of a standalone SaaS product.",
                 ],
             },
         ],
