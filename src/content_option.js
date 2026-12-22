@@ -771,9 +771,9 @@ price_match = re.search(r'(?:under|below|max|less\\s+than|<)\\s*\\$?(\\d+(?:\\.\
         links: [
             { label: "View on GitHub", url: "https://github.com/neessampbc/provenance-guard" },
         ],
-        tags: ["AI Engineering", "Independent", "Open Source"],
+        tags: ["AI Engineering", "Open Source"],
         meta: [
-            { label: "Type", value: "Independent project, open source" },
+            { label: "Type", value: "CodePath AI201, Project 4" },
             { label: "Stack", value: "Python, Flask, Flask-Limiter, SQLite, Groq (Llama 3.3 70B)" },
         ],
         sections: [
@@ -1275,10 +1275,9 @@ Points2D& operator=(Points2D &&rhs) {
         // (logo, headline, CTA) to avoid a broken hero image the live site itself currently serves.
         images: [f4eEventsSiteHomeImg],
         links: [
-            { label: "View on GitHub", url: "https://github.com/neessampbc/f4e-events-site" },
             { label: "View live site", url: "https://events.food4education.org" },
         ],
-        tags: ["Food4Education", "Full-Stack", "Open Source"],
+        tags: ["Food4Education", "Full-Stack"],
         meta: [
             { label: "Type", value: "Food4Education, internal tool" },
             { label: "Stack", value: "React + Vite" },
@@ -1309,15 +1308,15 @@ Points2D& operator=(Points2D &&rhs) {
         slug: "progress-reports",
         title: "Food4Education donor progress reporting site",
         description: "Donor progress reporting site for Food4Education, personalized progress pages for major donors built and maintained end-to-end.",
-        // Live screenshot instead of the GitHub opengraph placeholder: that external image
-        // started intermittently 429ing (GitHub rate-limits its social-preview generator),
-        // leaving this card blank, so it's replaced with a real, reliable local asset.
+        // No cover image: prior asset was a donor-specific live report screenshot and was
+        // removed for privacy. Portfolio grid falls back to the generic case-study placeholder.
         images: [],
-        links: [
-            { label: "View on GitHub", url: "https://github.com/neessampbc/progress-reports" },
+        links: [],
+        tags: ["Food4Education", "Full-Stack"],
+        meta: [
+            { label: "Type", value: "Food4Education, donor progress reporting" },
+            { label: "Stack", value: "Full-stack web" },
         ],
-        tags: ["Food4Education", "Full-Stack", "Open Source"],
-        meta: [],
         sections: [],
     },
 ];
