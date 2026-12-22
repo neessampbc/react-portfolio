@@ -29,7 +29,6 @@ import breaklogAdminOverviewImg from "./assets/images/projects/BreakLog_Admin_Sc
 import simplgateUploadFormImg from "./assets/images/projects/Simplgate_Upload_Content_Form.png";
 import simplgateShareAnalyticsImg from "./assets/images/projects/Simplgate_Share_Content_Analytics.png";
 import f4eEventsSiteHomeImg from "./assets/images/projects/F4E_Events_Site_Home.png";
-import f4eProgressReportCoverImg from "./assets/images/projects/F4E_Progress_Report_ChrisMartin_Cover.png";
 // GitHub social-preview cards, pre-cropped locally (rather than the raw opengraph.githubassets.com
 // URL) so the repo name/description stay readable instead of being centered-cropped into a
 // mangled fragment by the portfolio grid's fixed-aspect-ratio thumbnail (see po_item img in
@@ -772,9 +771,9 @@ price_match = re.search(r'(?:under|below|max|less\\s+than|<)\\s*\\$?(\\d+(?:\\.\
         links: [
             { label: "View on GitHub", url: "https://github.com/neessampbc/provenance-guard" },
         ],
-        tags: ["AI Engineering", "Independent", "Open Source"],
+        tags: ["AI Engineering", "Open Source"],
         meta: [
-            { label: "Type", value: "Independent project, open source" },
+            { label: "Type", value: "CodePath AI201, Project 4" },
             { label: "Stack", value: "Python, Flask, Flask-Limiter, SQLite, Groq (Llama 3.3 70B)" },
         ],
         sections: [
@@ -1278,10 +1277,9 @@ Points2D& operator=(Points2D &&rhs) {
         // (logo, headline, CTA) to avoid a broken hero image the live site itself currently serves.
         images: [f4eEventsSiteHomeImg],
         links: [
-            { label: "View on GitHub", url: "https://github.com/neessampbc/f4e-events-site" },
             { label: "View live site", url: "https://events.food4education.org" },
         ],
-        tags: ["Food4Education", "Full-Stack", "Open Source"],
+        tags: ["Food4Education", "Full-Stack"],
         meta: [
             { label: "Type", value: "Food4Education, internal tool" },
             { label: "Stack", value: "React + Vite" },
@@ -1312,16 +1310,15 @@ Points2D& operator=(Points2D &&rhs) {
         slug: "progress-reports",
         title: "Food4Education donor progress reporting site",
         description: "Donor progress reporting site for Food4Education, personalized progress pages for major donors built and maintained end-to-end.",
-        // Live screenshot instead of the GitHub opengraph placeholder: that external image
-        // started intermittently 429ing (GitHub rate-limits its social-preview generator),
-        // leaving this card blank, so it's replaced with a real, reliable local asset.
-        images: [f4eProgressReportCoverImg],
-        links: [
-            { label: "View on GitHub", url: "https://github.com/neessampbc/progress-reports" },
-            { label: "View live site", url: "https://progress.food4education.org/chris-martin/" },
+        // No cover image: prior asset was a donor-specific live report screenshot and was
+        // removed for privacy. Portfolio grid falls back to the generic case-study placeholder.
+        images: [],
+        links: [],
+        tags: ["Food4Education", "Full-Stack"],
+        meta: [
+            { label: "Type", value: "Food4Education, donor progress reporting" },
+            { label: "Stack", value: "Full-stack web" },
         ],
-        tags: ["Food4Education", "Full-Stack", "Open Source"],
-        meta: [],
         sections: [],
     },
 ];
