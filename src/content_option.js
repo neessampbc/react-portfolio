@@ -215,7 +215,7 @@ const dataportfolio = [
             {
                 heading: "What I Built",
                 body: [
-                    "**User research and stories.** Before any pixels, I wrote structured user stories for each stage of the platform (a Muslim traveler browsing experience videos, a first-time visitor trying to understand the product, an admin monitoring engagement and conversion), each with explicit acceptance criteria (for example, \"experiences shared in videos should be highlighted appropriately, as seen by 10k people\"). This kept the design grounded in specific user goals instead of generic best practices.",
+                    "**User research and stories.** Before any pixels, I wrote structured user stories for each stage of the platform (a Muslim traveler browsing experience videos, a first-time visitor trying to understand the product, an admin monitoring engagement and conversion), each with research notes and implementation details (for example, \"experiences shared in videos should be highlighted appropriately, as seen by 10k people\"). This kept the design grounded in specific user goals instead of generic best practices.",
                     { media: "link", url: makaniUserStoriesPdf, label: "View full user story PDF" },
                     "**Wireframes.** Low-fidelity wireframes for the core navigation and page structure: a top nav (Home, Experiences, Swaps, Rentals, Contact Us) paired with a secondary utility nav (How it Works, Browse, Pricing, FAQs, Log in, Apply), and a horizontally-scrolling video carousel pattern used across the Experiences section.",
                     { media: "images", items: [{ src: makaniWireframeNavImg, alt: "Wireframe of Makani's top navigation bar" }] },

@@ -1,38 +1,24 @@
-### Description
+# Neessam Moustafa, portfolio
 
-A simple portfolio template for developer/designers built with React. 
+Source for [neessam.works](https://neessam.works), my portfolio of software, UI/UX and automation work.
 
-### [live preview](https://ubaimutl.github.io/react-portfolio/)
+I adapted the open-source [ubaimutl/react-portfolio](https://github.com/ubaimutl/react-portfolio) template (MIT license, see `LICENSE`). I added my own case study pages, routes, content and styling.
 
-[![react portfoiio](src/assets/images/react%20portfolio%20gif.gif)](https://ubaimutl.github.io/react-portfolio/)
+## Stack
 
-### Features
+React 18, React Router, Bootstrap 5.2 and react-bootstrap, built with Create React App and deployed on Railway.
 
-- Fully Responsive
-- Multi-Page Layout
-- Contact Form With EmailJs
-- React-Bootstrap
-- Edit Content From One Place
+## Run it locally
 
-### Setup
+```
+npm install
+npm run dev
+```
 
-Get the code
+Build for production with `npm run build`, then `npm start` to serve the `build` folder.
 
-<pre>git clone https://github.com/ubaimutl/react-portfolio.git</pre>
- 
-Install required dependencies
+## Where things live
 
-<pre>yarn install</pre>
-
-
-Start the server
-
-<pre>yarn start</pre>
-
-### More
-
-Modify pages content in  `src/content_option.js`.
-
-### Thanks
-
-If you like this portfolio template don't forget give it a ⭐ 
+- `src/content_option.js`: all site copy, case studies and project data.
+- `src/pages` and `src/components`: pages and shared components.
+- `public/documents`: the downloadable resume.
