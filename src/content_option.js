@@ -89,7 +89,7 @@ const dataabout = {
             { text: "the BookBreak Reading Tracker experience", to: "/portfolio/bookbreak-reading-tracker-uiux" },
             { text: ". On the frontend, I led a WCAG 2.1 accessibility compliance initiative across the company's product line. And on the DevOps side, I designed and automated software deployments across 150+ servers using Ansible/AWX in a Kubernetes cluster." },
         ],
-        "Outside of my day job, I'm a senior at Hunter College (CUNY) studying Computer Science and Math, and I recently completed CodePath's Applied AI Engineering course, where I built retrieval-augmented generation pipelines, multi-tool AI agents, and fine-tuned classifiers from scratch. I've built my career by combining hands-on engineering with product design experience and a genuine curiosity about how new tools, especially AI, change what's possible to build.",
+        "Outside of my day job, I'm a senior at Hunter College (CUNY) studying Computer Science, and I recently completed CodePath's Applied AI Engineering course, where I built retrieval-augmented generation pipelines, multi-tool AI agents, and fine-tuned classifiers from scratch. I've built my career by combining hands-on engineering with product design experience and a genuine curiosity about how new tools, especially AI, change what's possible to build.",
     ],
 };
 const worktimeline = [{
